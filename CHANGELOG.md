@@ -4,6 +4,7 @@ All notable changes to Vision. Versions follow [Semantic Versioning](https://sem
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
 ### Changed
 - **Ocean-blue palette.** The accent is now the shared scale `#0077b6 #0096c7 #00b4d8 #48cae4 #90e0ef #ade8f4
   #caf0f8`, like Vault Manager 2.5.0.
@@ -31,5 +32,6 @@ First release: a Docker Desktop–style console for the local Docker engine.
 - Security: listens on 127.0.0.1 only, checks Host (blocks DNS rebinding) and Origin, writes need `X-Vision: 1`, and the Run dialog publishes ports on 127.0.0.1.
 - Docker Engine API client over the unix socket with no SDK (`DOCKER_SOCKET` / `DOCKER_HOST=unix://…`, which also works with Podman).
 
+[0.3.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Himanshu-Koshti-lab/vision/releases/tag/v0.1.0
