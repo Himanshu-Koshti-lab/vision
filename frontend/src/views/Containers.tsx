@@ -74,7 +74,8 @@ export default function Containers({ notify }: { notify: Notify }) {
   const { data, error } = useLoad(api.containers)
   const [query, setQuery] = useState('')
   const [onlyRunning, setOnlyRunning] = useState(false)
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  // Compose projects start collapsed; a search shows them expanded so matches are visible.
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
   const [openId, setOpenId] = useState<string | null>(() => location.hash.split('/')[2] || null)
 
   const open = (id: string | null) => {
@@ -125,9 +126,9 @@ export default function Containers({ notify }: { notify: Notify }) {
           <tbody>
             {groups.projects.map(([project, cs]) => {
               const up = cs.filter((c) => c.State === 'running').length
-              const isCollapsed = collapsed[project]
+              const isCollapsed = !query && !expanded[project]
               return [
-                <tr key={project} className="group" onClick={() => setCollapsed((s) => ({ ...s, [project]: !s[project] }))}>
+                <tr key={project} className="group" onClick={() => setExpanded((s) => ({ ...s, [project]: !s[project] }))}>
                   <td colSpan={2}>
                     <span className="caret">{isCollapsed ? '▸' : '▾'}</span>
                     <span className={`dot ${up === cs.length ? 'running' : up ? 'partial' : 'exited'}`} />
