@@ -1,7 +1,13 @@
 # Vision
 
-A small Docker Desktop–style console for the local Docker engine: Node/Express on the
-Docker Engine API (unix socket, no SDK) plus a React/Vite UI.
+> *"I am Vision. I see through walls, through time … and through `/var/run/docker.sock`."*
+
+The Mind Stone, pointed at your Docker engine. **Vision** is a Docker Desktop–style console
+that sees every container, image, volume and network on your machine. It runs on Node/Express
+straight against the Docker Engine API (unix socket, no SDK) with a React/Vite UI.
+It's one small process, light on memory, and closer to a synthezoid than to an Iron Man suit.
+
+![Containers](docs/screenshots/containers.png)
 
 ## Features
 
@@ -11,6 +17,14 @@ Docker Engine API (unix socket, no SDK) plus a React/Vite UI.
 - **Volumes**: shows which containers use each one, delete, prune unused.
 - **Networks**: subnets and member containers. Delete is blocked for built-in networks and networks still in use.
 - **Live updates**: Docker's `/events` stream refreshes lists as soon as anything changes, from Vision or from the CLI.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Compose project expanded](docs/screenshots/compose-expanded.png) **Compose projects**: collapsed by default; one click shows the services | ![Live logs](docs/screenshots/logs.png) **Live logs**: follow, filter, timestamps |
+| ![Stats](docs/screenshots/stats.png) **Stats**: CPU, memory, network and block I/O, live | ![Images](docs/screenshots/images.png) **Images**: pull, run, prune, in-use marks |
+| ![Run dialog](docs/screenshots/run-dialog.png) **Run**: name, ports (on 127.0.0.1), env | ![Volumes](docs/screenshots/volumes.png) **Volumes**: which containers use each one |
 
 ## Run
 
