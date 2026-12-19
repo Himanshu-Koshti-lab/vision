@@ -4,6 +4,8 @@ All notable changes to Vision. Versions follow [Semantic Versioning](https://sem
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### Changed
 - **Full width.** The views use the whole window, as in Docker Desktop and Red Skull: tables run edge to edge with
   a line above and below; headings, toolbars, tabs and the logs keep their inset.
@@ -24,4 +26,5 @@ First release: a Docker Desktop–style console for the local Docker engine.
 - Security: listens on 127.0.0.1 only, checks Host (blocks DNS rebinding) and Origin, writes need `X-Vision: 1`, and the Run dialog publishes ports on 127.0.0.1.
 - Docker Engine API client over the unix socket with no SDK (`DOCKER_SOCKET` / `DOCKER_HOST=unix://…`, which also works with Podman).
 
+[0.2.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Himanshu-Koshti-lab/vision/releases/tag/v0.1.0
