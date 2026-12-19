@@ -2,6 +2,12 @@
 
 All notable changes to Vision. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **Full width.** The views use the whole window, as in Docker Desktop and Red Skull: tables run edge to edge with
+  a line above and below; headings, toolbars, tabs and the logs keep their inset.
+
 ## [0.1.0] - 2026-12-19
 
 First release: a Docker Desktop–style console for the local Docker engine.

@@ -45,7 +45,12 @@ nav a.active { background: var(--deep); color: #fff; font-weight: 500; box-shado
 .ico { width: 16px; text-align: center; }
 .engine { margin-top: auto; padding: 12px; border: 1px solid rgb(185 214 242 / 20%); background: rgb(0 53 89 / 50%); border-radius: var(--radius); display: grid; gap: 4px; font-size: 13px; }
 
-main { padding: 24px 32px; min-width: 0; }
+main { padding: 0 0 24px; min-width: 0; }
+/* Full width (as in Red Skull): tables run edge to edge with a line above and below; headings, toolbars, tabs and
+   the logs keep a 32px inset. */
+main > :not(.card) { margin-left: 32px; margin-right: 32px; }
+main > :first-child { margin-top: 24px; }
+main > .card { border-width: 1px 0; border-radius: 0; box-shadow: none; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
 h1 + p { margin: 0; }
