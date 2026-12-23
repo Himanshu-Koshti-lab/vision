@@ -1,8 +1,19 @@
 // A tiny Docker Engine API client over the unix socket: no SDK, just node:http.
 import http from 'node:http'
 
-const fromHost = process.env.DOCKER_HOST?.startsWith('unix://') ? process.env.DOCKER_HOST.slice(7) : null
-export const socketPath = process.env.DOCKER_SOCKET || fromHost || '/var/run/docker.sock'
+/**
+ * Where the Docker Engine listens: DOCKER_SOCKET, else DOCKER_HOST (unix:// or npipe://), else the
+ * platform default (Docker Desktop's named pipe on Windows, /var/run/docker.sock elsewhere).
+ */
+export function resolveSocket(env = process.env, platform = process.platform) {
+  if (env.DOCKER_SOCKET) return env.DOCKER_SOCKET
+  const host = env.DOCKER_HOST
+  if (host?.startsWith('unix://')) return host.slice(7)
+  // npipe:////./pipe/docker_engine -> \\.\pipe\docker_engine
+  if (host?.startsWith('npipe://')) return host.slice(8).replace(/\//g, '\\')
+  return platform === 'win32' ? '\\\\.\\pipe\\docker_engine' : '/var/run/docker.sock'
+}
+export const socketPath = resolveSocket()
 
 export class DockerError extends Error {
   constructor(status, message) {

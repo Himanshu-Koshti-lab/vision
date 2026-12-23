@@ -3,6 +3,11 @@
 All notable changes to Vision. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- **Windows desktop app.** `desktop\windows\install.ps1` adds a Vision Start Menu shortcut that starts the server
+  hidden and opens Vision in an Edge app window; `-Uninstall` removes it.
+- **Windows Docker.** The server finds Docker Desktop's named pipe (`\\.\pipe\docker_engine`) on Windows, and
+  `DOCKER_HOST=npipe://…` works too.
 
 ## [0.4.0] - 2026-12-23
 ### Added
