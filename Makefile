@@ -1,4 +1,4 @@
-.PHONY: install dev build start test
+.PHONY: install dev build start test install-app uninstall-app
 
 install:
 	cd server && npm install
@@ -17,3 +17,10 @@ start: build
 
 test:
 	cd server && npm test
+
+# Desktop app: app-menu launcher + systemd user service (desktop/install.sh).
+install-app:
+	desktop/install.sh
+
+uninstall-app:
+	desktop/install.sh --uninstall

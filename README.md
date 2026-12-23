@@ -44,6 +44,24 @@ Needs Node ≥ 22 and read/write access to `/var/run/docker.sock` (be in the `do
 | `VISION_BIND` | `127.0.0.1` | |
 | `VISION_ALLOWED_HOSTS` | | extra `host:port` values for the Host check |
 
+## Desktop app (Linux)
+
+```sh
+make install-app      # Vision in the app launcher
+make uninstall-app
+```
+
+`make install-app` builds the UI and installs, for your user only (no root):
+
+- a systemd user service, `vision.service`, that runs the server from this checkout on 127.0.0.1:8100;
+- `~/.local/bin/vision-launch`, which starts the service if it isn't running, waits for it, and opens Vision in
+  its own app window (an Omarchy web app, else Chrome or Chromium `--app`, else the default browser);
+- the app-menu entry `~/.local/share/applications/vision.desktop` and the Vision icon.
+
+The service keeps running after the window closes (`systemctl --user stop vision` stops it; logs:
+`journalctl --user -u vision`). It runs this checkout, so after a `git pull` run `make install-app` again.
+Stop it before `make start` or `make dev`: they need port 8100 too.
+
 ## Security
 
 Access to the Docker socket is root on this machine, so the API is locked to the local browser:

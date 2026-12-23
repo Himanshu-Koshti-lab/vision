@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Opens Vision as a desktop app: starts the background service if it isn't running,
+# waits for it to answer, then opens http://localhost:8100 in its own app window.
+set -u
+URL="http://localhost:${VISION_PORT:-8100}"
+
+systemctl --user start vision.service
+
+for _ in $(seq 1 50); do
+  curl -fs -o /dev/null "$URL/api/health" && break
+  sleep 0.2
+done
+if ! curl -fs -o /dev/null "$URL/api/health"; then
+  msg="Vision did not start. See: journalctl --user -u vision"
+  command -v notify-send >/dev/null && notify-send -u critical Vision "$msg"
+  echo "$msg" >&2
+  exit 1
+fi
+
+# Omarchy: a web-app window in the default Chromium-based browser. Elsewhere: Chrome or
+# Chromium in app mode, and as a last resort the default browser.
+if command -v omarchy-launch-webapp >/dev/null; then
+  exec omarchy-launch-webapp "$URL"
+fi
+for b in google-chrome-stable google-chrome chromium; do
+  command -v "$b" >/dev/null && exec setsid "$b" --app="$URL" >/dev/null 2>&1
+done
+exec xdg-open "$URL"
