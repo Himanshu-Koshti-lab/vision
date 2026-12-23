@@ -3,6 +3,8 @@
 All notable changes to Vision. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- **Bolder text.** The base font weight is 500 instead of 400, so body text no longer looks faint.
 
 ## [0.3.0] - 2026-12-19
 ### Changed
