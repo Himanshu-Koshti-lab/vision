@@ -22,6 +22,8 @@
   --radius: 10px;
   color-scheme: light;
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* 500, not 400: regular weight read too thin on the light surfaces. */
+  font-weight: 500;
   font-size: 14px;
   color: var(--fg);
   background: var(--bg);
