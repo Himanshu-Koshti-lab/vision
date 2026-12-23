@@ -3,6 +3,8 @@
 All notable changes to Vision. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-23
 ### Added
 - **Linux desktop app.** `make install-app` puts Vision in the app launcher: a systemd user service runs the
   server and the launcher opens it in its own app window. `make uninstall-app` removes it.
@@ -39,6 +41,7 @@ First release: a Docker Desktop–style console for the local Docker engine.
 - Security: listens on 127.0.0.1 only, checks Host (blocks DNS rebinding) and Origin, writes need `X-Vision: 1`, and the Run dialog publishes ports on 127.0.0.1.
 - Docker Engine API client over the unix socket with no SDK (`DOCKER_SOCKET` / `DOCKER_HOST=unix://…`, which also works with Podman).
 
+[0.4.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/Himanshu-Koshti-lab/vision/compare/v0.1.0...v0.2.0
