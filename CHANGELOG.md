@@ -3,6 +3,9 @@
 All notable changes to Vision. Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- **Linux desktop app.** `make install-app` puts Vision in the app launcher: a systemd user service runs the
+  server and the launcher opens it in its own app window. `make uninstall-app` removes it.
 
 ## [0.3.1] - 2026-12-23
 ### Changed
