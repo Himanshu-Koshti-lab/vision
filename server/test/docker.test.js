@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { demuxer, ndjson, parseImageRef, summarizeStats } from '../src/docker.js'
+import { demuxer, ndjson, parseImageRef, resolveSocket, summarizeStats } from '../src/docker.js'
 import { localOnly } from '../src/guard.js'
 
 const frame = (stream, text) => {
@@ -61,4 +61,12 @@ test('guard: only local hosts, same origin, header on writes', () => {
   assert.equal(run(mw, { headers: { host: 'localhost:8100', origin: 'http://evil.com' } }), 403)
   assert.equal(run(mw, { method: 'POST', headers: { host: 'localhost:8100' } }), 403)
   assert.equal(run(mw, { method: 'POST', headers: { host: 'localhost:8100', 'x-vision': '1' } }), 'next')
+})
+
+test('resolveSocket: env overrides, then platform default', () => {
+  assert.equal(resolveSocket({ DOCKER_SOCKET: '/tmp/d.sock', DOCKER_HOST: 'unix:///x' }, 'linux'), '/tmp/d.sock')
+  assert.equal(resolveSocket({ DOCKER_HOST: 'unix:///run/user/1000/podman/podman.sock' }, 'linux'), '/run/user/1000/podman/podman.sock')
+  assert.equal(resolveSocket({ DOCKER_HOST: 'npipe:////./pipe/docker_engine' }, 'win32'), '\\\\.\\pipe\\docker_engine')
+  assert.equal(resolveSocket({}, 'win32'), '\\\\.\\pipe\\docker_engine')
+  assert.equal(resolveSocket({}, 'linux'), '/var/run/docker.sock')
 })

@@ -40,11 +40,13 @@ Needs Node ≥ 22 and read/write access to `/var/run/docker.sock` (be in the `do
 | Env | Default | |
 | --- | --- | --- |
 | `PORT` | `8100` | |
-| `DOCKER_SOCKET` / `DOCKER_HOST=unix://…` | `/var/run/docker.sock` | e.g. a Podman socket |
+| `DOCKER_SOCKET` / `DOCKER_HOST=unix://…` or `npipe://…` | `/var/run/docker.sock` (Windows: `\\.\pipe\docker_engine`) | e.g. a Podman socket |
 | `VISION_BIND` | `127.0.0.1` | |
 | `VISION_ALLOWED_HOSTS` | | extra `host:port` values for the Host check |
 
-## Desktop app (Linux)
+## Desktop app
+
+### Linux
 
 ```sh
 make install-app      # Vision in the app launcher
@@ -61,6 +63,20 @@ make uninstall-app
 The service keeps running after the window closes (`systemctl --user stop vision` stops it; logs:
 `journalctl --user -u vision`). It runs this checkout, so after a `git pull` run `make install-app` again.
 Stop it before `make start` or `make dev`: they need port 8100 too.
+
+### Windows
+
+Needs Node ≥ 22 and Docker Desktop (Vision talks to its `\\.\pipe\docker_engine` pipe). In PowerShell, from the checkout:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File desktop\windows\install.ps1            # add -Desktop for a desktop shortcut too
+powershell -ExecutionPolicy Bypass -File desktop\windows\install.ps1 -Uninstall
+```
+
+It builds the UI, copies the launcher and icon to `%LOCALAPPDATA%\Vision` and adds a **Vision** Start Menu shortcut
+(no admin). The shortcut starts the server hidden from this checkout if it isn't running, waits for it, and opens
+Vision in an Edge app window (else Chrome, else the default browser). Server logs: `%LOCALAPPDATA%\Vision\vision*.log`.
+The server keeps running after the window closes; uninstall stops it. After a `git pull`, run the installer again.
 
 ## Security
 
