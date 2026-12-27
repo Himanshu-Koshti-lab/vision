@@ -7,6 +7,10 @@ that sees every container, image, volume and network on your machine. It runs on
 straight against the Docker Engine API (unix socket, no SDK) with a React/Vite UI.
 It's one small process, light on memory, and closer to a synthezoid than to an Iron Man suit.
 
+**Watch the video** (63 seconds, with sound):
+
+https://github.com/user-attachments/assets/87510a7d-f62d-4ab0-93bc-56d7e9c65cb5
+
 ![Containers](docs/screenshots/containers.png)
 
 ## Features
